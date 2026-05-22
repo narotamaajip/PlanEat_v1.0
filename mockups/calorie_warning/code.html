@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Over-Eating Warning</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "on-surface-variant": "#4c4546",
+                        "outline-variant": "#cfc4c5",
+                        "outline": "#7e7576",
+                        "surface-container-lowest": "#ffffff",
+                        "inverse-on-surface": "#f0f1f2",
+                        "on-tertiary-container": "#778781",
+                        "error-container": "#ffdad6",
+                        "on-background": "#191c1d",
+                        "on-secondary-container": "#5d6478",
+                        "tertiary-fixed-dim": "#bacac3",
+                        "background": "#f8f9fa",
+                        "tertiary": "#000000",
+                        "surface-container": "#edeeef",
+                        "on-tertiary": "#ffffff",
+                        "surface-bright": "#f8f9fa",
+                        "on-primary": "#ffffff",
+                        "on-primary-container": "#848484",
+                        "primary-container": "#1b1b1b",
+                        "on-tertiary-fixed": "#101e1a",
+                        "inverse-surface": "#2e3132",
+                        "surface-container-highest": "#e1e3e4",
+                        "on-primary-fixed-variant": "#474747",
+                        "on-surface": "#191c1d",
+                        "secondary-fixed-dim": "#bfc6dd",
+                        "inverse-primary": "#c6c6c6",
+                        "on-secondary-fixed-variant": "#3f4759",
+                        "surface-tint": "#5e5e5e",
+                        "secondary": "#575e72",
+                        "surface": "#f8f9fa",
+                        "tertiary-container": "#101e1a",
+                        "on-secondary-fixed": "#141b2c",
+                        "surface-container-high": "#e7e8e9",
+                        "on-tertiary-fixed-variant": "#3b4a44",
+                        "primary-fixed-dim": "#c6c6c6",
+                        "on-primary-fixed": "#1b1b1b",
+                        "on-error-container": "#93000a",
+                        "tertiary-fixed": "#d5e6df",
+                        "surface-variant": "#e1e3e4",
+                        "surface-dim": "#d9dadb",
+                        "surface-container-low": "#f3f4f5",
+                        "primary-fixed": "#e2e2e2",
+                        "secondary-container": "#dbe2fa",
+                        "on-error": "#ffffff",
+                        "secondary-fixed": "#dbe2fa",
+                        "on-secondary": "#ffffff",
+                        "primary": "#000000",
+                        "error": "#ba1a1a"
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    spacing: {
+                        "margin": "24px",
+                        "gutter": "16px",
+                        "unit": "4px",
+                        "container-max": "1280px"
+                    },
+                    fontFamily: {
+                        "code-md": ["Space Grotesk"],
+                        "body-md": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "headline-md": ["Space Grotesk"],
+                        "label-sm": ["Space Grotesk"],
+                        "headline-lg": ["Space Grotesk"]
+                    },
+                    fontSize: {
+                        "code-md": ["14px", { lineHeight: "1.5", letterSpacing: "0.02em", fontWeight: "500" }],
+                        "body-md": ["14px", { lineHeight: "1.5", fontWeight: "400" }],
+                        "body-lg": ["16px", { lineHeight: "1.6", fontWeight: "400" }],
+                        "headline-md": ["24px", { lineHeight: "1.2", fontWeight: "600" }],
+                        "label-sm": ["12px", { lineHeight: "1", fontWeight: "700" }],
+                        "headline-lg": ["32px", { lineHeight: "1.2", letterSpacing: "-0.02em", fontWeight: "700" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .grid-bg {
+            background-size: 24px 24px;
+            background-image:
+                linear-gradient(to right, rgba(0, 0, 0, 0.05) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(0, 0, 0, 0.05) 1px, transparent 1px);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface min-h-screen flex flex-col font-body-md antialiased grid-bg">
+<!-- TopAppBar -->
+<header class="flex justify-between items-center w-full px-6 py-4 bg-white dark:bg-zinc-950 docked full-width top-0 border-b-2 border-zinc-900 dark:border-zinc-50 rounded-none z-10">
+<div class="font-['Space_Grotesk'] font-bold uppercase tracking-tighter text-lg font-black tracking-widest text-zinc-900 dark:text-zinc-50">
+            MEAL_PLANNER
+        </div>
+<button class="text-zinc-900 dark:text-zinc-50 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors p-2 flex items-center justify-center">
+<span class="material-symbols-outlined" data-icon="settings" data-weight="regular">settings</span>
+</button>
+</header>
+<!-- Main Content Canvas (Background behind modal) -->
+<main class="flex-grow relative pb-20 p-margin overflow-hidden blur-[2px] opacity-60">
+<div class="max-w-container-max mx-auto border-2 border-primary bg-surface-container-lowest p-6 mb-6">
+<div class="font-headline-md text-headline-md mb-4 border-b-2 border-primary pb-2">LUNCH ENTRY</div>
+<div class="space-y-4">
+<div class="flex justify-between border-b border-primary pb-2 font-code-md text-code-md">
+<span>Double Cheeseburger</span>
+<span>950 kcal</span>
+</div>
+<div class="flex justify-between border-b border-primary pb-2 font-code-md text-code-md">
+<span>Large Fries</span>
+<span>450 kcal</span>
+</div>
+<div class="flex justify-between border-b border-primary pb-2 font-code-md text-code-md">
+<span>Soda</span>
+<span>200 kcal</span>
+</div>
+</div>
+</div>
+</main>
+<!-- Modal Overlay (Draw-over, Brutalist style) -->
+<div class="fixed inset-0 z-40 flex items-center justify-center p-6 bg-zinc-900/20 backdrop-blur-sm">
+<!-- Modal Container -->
+<div class="w-full max-w-md bg-surface-container-lowest border-4 border-primary shadow-none flex flex-col transform translate-y-[-5%]">
+<!-- Warning Header -->
+<div class="bg-error-container border-b-4 border-primary p-6 flex items-start gap-4">
+<span class="material-symbols-outlined text-[32px] text-on-error-container font-bold" data-icon="warning">warning</span>
+<h2 class="font-headline-md text-headline-md text-on-error-container tracking-tight uppercase">
+                    ⚠️ WARNING: CALORIE OVERAGE
+                </h2>
+</div>
+<!-- Modal Body -->
+<div class="p-6 bg-surface-container-lowest">
+<p class="font-body-lg text-body-lg text-on-surface mb-8 border-l-4 border-error pl-4">
+                    This meal exceeds remaining daily budget (by 150 kcal).
+                </p>
+<div class="space-y-4">
+<div class="font-label-sm text-label-sm text-outline-variant font-bold tracking-[0.1em] uppercase border-b-2 border-outline-variant pb-1 mb-4">
+                        &gt; Select Action
+                    </div>
+<div class="flex flex-col gap-unit">
+<!-- Secondary Action -->
+<button class="w-full bg-surface-container-lowest text-on-surface border-2 border-primary py-4 px-6 font-code-md text-code-md uppercase hover:bg-secondary-container transition-colors focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2">
+                            🔄 RECALCULATE NEXT DAY
+                        </button>
+<!-- Primary Action (Inverted) -->
+<button class="w-full bg-primary text-on-primary border-2 border-primary py-4 px-6 font-code-md text-code-md uppercase hover:bg-inverse-surface transition-colors focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2">
+                            ➡️ CONTINUE &amp; RECORD
+                        </button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full h-16 flex justify-around items-stretch overflow-hidden bg-white dark:bg-zinc-950 border-t-2 border-zinc-900 dark:border-zinc-50 rounded-none z-50">
+<!-- Active Tab: SCHEDULE -->
+<button class="flex flex-col items-center justify-center bg-cyan-100 dark:bg-cyan-900/30 text-zinc-900 dark:text-zinc-50 h-full w-full border-x border-zinc-900 dark:border-zinc-50 scale-95 transition-transform">
+<span class="material-symbols-outlined mb-1 text-[20px]" data-icon="calendar_today">calendar_today</span>
+<span class="font-['Space_Grotesk'] text-[10px] font-bold uppercase">SCHEDULE</span>
+</button>
+<!-- Inactive Tab: STATS -->
+<button class="flex flex-col items-center justify-center text-zinc-500 dark:text-zinc-400 h-full w-full border-x border-transparent hover:bg-zinc-50 dark:hover:bg-zinc-900">
+<span class="material-symbols-outlined mb-1 text-[20px]" data-icon="monitoring">monitoring</span>
+<span class="font-['Space_Grotesk'] text-[10px] font-bold uppercase">STATS</span>
+</button>
+<!-- Inactive Tab: CONFIG -->
+<button class="flex flex-col items-center justify-center text-zinc-500 dark:text-zinc-400 h-full w-full border-x border-transparent hover:bg-zinc-50 dark:hover:bg-zinc-900">
+<span class="material-symbols-outlined mb-1 text-[20px]" data-icon="terminal">terminal</span>
+<span class="font-['Space_Grotesk'] text-[10px] font-bold uppercase">CONFIG</span>
+</button>
+</nav>
+</body></html>

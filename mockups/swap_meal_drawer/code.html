@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Meal Planner - Swap Meal</title>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Configuration -->
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-surface-variant": "#4c4546",
+                    "outline-variant": "#cfc4c5",
+                    "outline": "#7e7576",
+                    "surface-container-lowest": "#ffffff",
+                    "inverse-on-surface": "#f0f1f2",
+                    "on-tertiary-container": "#778781",
+                    "error-container": "#ffdad6",
+                    "on-background": "#191c1d",
+                    "on-secondary-container": "#5d6478",
+                    "tertiary-fixed-dim": "#bacac3",
+                    "background": "#f8f9fa",
+                    "tertiary": "#000000",
+                    "surface-container": "#edeeef",
+                    "on-tertiary": "#ffffff",
+                    "surface-bright": "#f8f9fa",
+                    "on-primary": "#ffffff",
+                    "on-primary-container": "#848484",
+                    "primary-container": "#1b1b1b",
+                    "on-tertiary-fixed": "#101e1a",
+                    "inverse-surface": "#2e3132",
+                    "surface-container-highest": "#e1e3e4",
+                    "on-primary-fixed-variant": "#474747",
+                    "on-surface": "#191c1d",
+                    "secondary-fixed-dim": "#bfc6dd",
+                    "inverse-primary": "#c6c6c6",
+                    "on-secondary-fixed-variant": "#3f4759",
+                    "surface-tint": "#5e5e5e",
+                    "secondary": "#575e72",
+                    "surface": "#f8f9fa",
+                    "tertiary-container": "#101e1a",
+                    "on-secondary-fixed": "#141b2c",
+                    "surface-container-high": "#e7e8e9",
+                    "on-tertiary-fixed-variant": "#3b4a44",
+                    "primary-fixed-dim": "#c6c6c6",
+                    "on-primary-fixed": "#1b1b1b",
+                    "on-error-container": "#93000a",
+                    "tertiary-fixed": "#d5e6df",
+                    "surface-variant": "#e1e3e4",
+                    "surface-dim": "#d9dadb",
+                    "surface-container-low": "#f3f4f5",
+                    "primary-fixed": "#e2e2e2",
+                    "secondary-container": "#dbe2fa",
+                    "on-error": "#ffffff",
+                    "secondary-fixed": "#dbe2fa",
+                    "on-secondary": "#ffffff",
+                    "primary": "#000000",
+                    "error": "#ba1a1a"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "margin": "24px",
+                    "gutter": "16px",
+                    "unit": "4px",
+                    "container-max": "1280px"
+            },
+            "fontFamily": {
+                    "code-md": [
+                            "Space Grotesk"
+                    ],
+                    "body-md": [
+                            "Inter"
+                    ],
+                    "body-lg": [
+                            "Inter"
+                    ],
+                    "headline-md": [
+                            "Space Grotesk"
+                    ],
+                    "label-sm": [
+                            "Space Grotesk"
+                    ],
+                    "headline-lg": [
+                            "Space Grotesk"
+                    ]
+            },
+            "fontSize": {
+                    "code-md": [
+                            "14px",
+                            {
+                                    "lineHeight": "1.5",
+                                    "letterSpacing": "0.02em",
+                                    "fontWeight": "500"
+                            }
+                    ],
+                    "body-md": [
+                            "14px",
+                            {
+                                    "lineHeight": "1.5",
+                                    "fontWeight": "400"
+                            }
+                    ],
+                    "body-lg": [
+                            "16px",
+                            {
+                                    "lineHeight": "1.6",
+                                    "fontWeight": "400"
+                            }
+                    ],
+                    "headline-md": [
+                            "24px",
+                            {
+                                    "lineHeight": "1.2",
+                                    "fontWeight": "600"
+                            }
+                    ],
+                    "label-sm": [
+                            "12px",
+                            {
+                                    "lineHeight": "1",
+                                    "fontWeight": "700"
+                            }
+                    ],
+                    "headline-lg": [
+                            "32px",
+                            {
+                                    "lineHeight": "1.2",
+                                    "letterSpacing": "-0.02em",
+                                    "fontWeight": "700"
+                            }
+                    ]
+            }
+    },
+        },
+      }
+    </script>
+<style>
+        /* Base brutalist styles enforcing strict borders and no shadows */
+        * {
+            box-shadow: none !important;
+        }
+        input:focus {
+            outline: none;
+            box-shadow: none !important;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background min-h-screen relative overflow-hidden font-body-md text-body-md text-on-background selection:bg-secondary-container selection:text-on-background">
+<!-- TopAppBar (From JSON) -->
+<header class="bg-white dark:bg-zinc-950 text-zinc-900 dark:text-zinc-50 font-['Space_Grotesk'] font-bold uppercase tracking-tighter docked full-width top-0 border-b-2 border-zinc-900 dark:border-zinc-50 rounded-none flat no shadows flex justify-between items-center w-full px-6 py-4 z-10 relative">
+<div class="text-lg font-black tracking-widest text-zinc-900 dark:text-zinc-50">
+            MEAL_PLANNER
+        </div>
+<button class="text-zinc-900 dark:text-zinc-50 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors p-2 flex items-center justify-center">
+<span class="material-symbols-outlined">settings</span>
+</button>
+</header>
+<!-- Main Content Canvas (Dimmed Background for Overlay Context) -->
+<main class="p-margin max-w-container-max mx-auto relative z-0 h-[calc(100vh-140px)] overflow-hidden">
+<!-- Underlying Content simulating the schedule view -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-gutter opacity-40 grayscale">
+<div class="md:col-span-4 border border-primary bg-surface-container-lowest flex flex-col h-full">
+<div class="border-b border-primary p-4 bg-surface-container-low flex justify-between items-center">
+<span class="font-code-md text-code-md uppercase">SYS.DATE</span>
+<span class="font-code-md text-code-md">2023.10.24</span>
+</div>
+<div class="p-4 flex-grow flex flex-col gap-4">
+<div class="h-48 border border-primary bg-surface-variant bg-cover bg-center" data-alt="Top-down view of a healthy salad bowl with kale, quinoa, avocado, and cherry tomatoes on a dark slate background with sharp lighting." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDhvyu8HZdk0Xrx7kcxQ8rTXc6A5TjfoeR1693UfC-b7AGCiGDyL6ni2zkiIQFJUhZPJstdzXcJSWHlDD7DznskCng7DPJ1mqXgWGxikwGXcj7VXwXi9-pxJEfgTOp0V2ahXDDSVJl0PrYh6XWqn9E8thdHXuDFWE2v-sgU1GE_ladHCR0HrxRGxJVcqRNct32hngDuoXKuZBXZiibp2CGbW0t6jfNfbbW53yJjeuwnvOg5B74maAyyhF38ij5aU_GNsmvUOXTcOv8');"></div>
+<div class="space-y-2">
+<h3 class="font-headline-md text-headline-md">LUNCH_01</h3>
+<p class="font-body-md text-body-md text-secondary">Quinoa &amp; Roasted Veg Bowl</p>
+</div>
+</div>
+</div>
+<div class="md:col-span-8 border border-primary bg-surface-container-lowest hidden md:flex flex-col">
+<div class="border-b border-primary p-4 bg-surface-container-low">
+<span class="font-code-md text-code-md uppercase">NUTRITION_DATA</span>
+</div>
+<div class="p-8 flex items-center justify-center h-full">
+<span class="font-code-md text-code-md text-secondary">DATA_STREAM_PAUSED</span>
+</div>
+</div>
+</div>
+<!-- Heavy Dimming Overlay to enforce focus on Drawer -->
+<div class="absolute inset-0 bg-surface-container-highest/90 z-20"></div>
+</main>
+<!-- BottomNavBar (From JSON) -->
+<nav class="bg-white dark:bg-zinc-950 text-zinc-900 dark:text-zinc-50 font-['Space_Grotesk'] text-[10px] font-bold uppercase fixed bottom-0 w-full z-10 border-t-2 border-zinc-900 dark:border-zinc-50 rounded-none flat no shadows fixed bottom-0 left-0 w-full h-16 flex justify-around items-stretch overflow-hidden">
+<!-- Tab 1: SCHEDULE (Active - determined by semantic context of swapping a meal) -->
+<button class="flex flex-col items-center justify-center bg-cyan-100 dark:bg-cyan-900/30 text-zinc-900 dark:text-zinc-50 h-full w-full border-x border-zinc-900 dark:border-zinc-50 transition-transform flex-1">
+<span class="material-symbols-outlined mb-1">calendar_today</span>
+            SCHEDULE
+        </button>
+<!-- Tab 2: STATS (Inactive) -->
+<button class="flex flex-col items-center justify-center text-zinc-500 dark:text-zinc-400 h-full w-full border-x border-transparent hover:bg-zinc-50 dark:hover:bg-zinc-900 flex-1">
+<span class="material-symbols-outlined mb-1">monitoring</span>
+            STATS
+        </button>
+<!-- Tab 3: CONFIG (Inactive) -->
+<button class="flex flex-col items-center justify-center text-zinc-500 dark:text-zinc-400 h-full w-full border-x border-transparent hover:bg-zinc-50 dark:hover:bg-zinc-900 flex-1">
+<span class="material-symbols-outlined mb-1">terminal</span>
+            CONFIG
+        </button>
+</nav>
+<!-- 'Swap Meal' Input Drawer (Overlay) -->
+<div class="fixed inset-x-0 bottom-16 md:bottom-0 z-50 flex justify-center items-end pointer-events-none pb-0 md:pb-margin px-0 md:px-margin">
+<!-- Drawer Container -->
+<div class="bg-surface-container-lowest border-t-2 md:border-2 border-primary w-full max-w-[800px] pointer-events-auto flex flex-col relative shadow-none">
+<!-- Drawer Header / Handle Area -->
+<div class="border-b border-primary p-3 bg-surface-container-low flex justify-between items-center cursor-default">
+<div class="flex items-center gap-2">
+<span class="w-3 h-3 bg-primary block"></span>
+<span class="font-code-md text-code-md text-primary uppercase tracking-widest font-bold">PROCEDURE: SWAP_MEAL</span>
+</div>
+<button aria-label="Close drawer" class="text-primary hover:bg-outline-variant p-1 transition-colors border border-transparent hover:border-primary flex items-center justify-center">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+<!-- Terminal Style Input Area -->
+<div class="p-6 flex flex-col gap-6 bg-surface-container-lowest">
+<!-- Context Info -->
+<div class="flex flex-col gap-1 font-code-md text-code-md text-on-surface-variant">
+<p>&gt; System: Target identified [LUNCH_01].</p>
+<p>&gt; Status: Awaiting valid replacement protocol.</p>
+</div>
+<!-- Main Input Prompt Box -->
+<div class="border border-primary bg-background p-4 flex flex-col gap-4">
+<!-- Exact Prompt Text -->
+<div class="font-code-md text-code-md text-primary flex items-start gap-2">
+<span class="text-primary font-bold">&gt;</span>
+<p class="leading-relaxed">
+                            Provide replacement meal via text or image [ <span class="material-symbols-outlined align-bottom text-[1.2em]">photo_camera</span> ]
+                        </p>
+</div>
+<!-- Input Field (Active State with Pastel Accent) -->
+<div class="flex items-stretch border border-primary bg-secondary-container mt-2">
+<div class="px-3 py-3 flex items-center justify-center border-r border-primary bg-surface-container-lowest text-primary">
+<span class="font-code-md font-bold">_</span>
+</div>
+<div class="flex-grow flex items-center px-3 relative">
+<!-- Invisible input for actual typing (semantic) -->
+<input aria-label="Replacement meal input" class="absolute inset-0 w-full h-full opacity-0 cursor-text z-10" type="text"/>
+<!-- Visual representation of input -->
+<span class="font-code-md text-code-md text-primary flex items-center">
+                                Grilled Salmon Asparagus
+                                <!-- Static Cursor Block -->
+<span class="w-2.5 h-4 bg-primary inline-block ml-1"></span>
+</span>
+</div>
+<!-- Image Upload Action inside Input row -->
+<button aria-label="Upload Image" class="px-4 border-l border-primary bg-surface-container-lowest hover:bg-surface-variant text-primary flex items-center justify-center transition-colors group z-20">
+<span class="material-symbols-outlined group-hover:scale-110 transition-transform">image</span>
+</button>
+</div>
+</div>
+<!-- Action Buttons -->
+<div class="flex justify-end gap-4 mt-2">
+<button class="px-6 py-2 border border-primary bg-surface-container-lowest text-primary font-label-sm text-label-sm uppercase hover:bg-secondary-container transition-colors tracking-widest">
+                        ABORT
+                    </button>
+<button class="px-6 py-2 border border-primary bg-primary text-on-primary font-label-sm text-label-sm uppercase hover:bg-surface-tint transition-colors tracking-widest flex items-center gap-2">
+                        EXECUTE
+                        <span class="material-symbols-outlined text-[14px]">keyboard_return</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</body></html>

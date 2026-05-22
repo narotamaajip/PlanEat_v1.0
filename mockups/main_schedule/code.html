@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Meal Planner - Schedule</title>
+<!-- Google Fonts: Space Grotesk & Inter -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@400;500;600;700;900&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Theme Configuration -->
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-surface-variant": "#4c4546",
+                    "outline-variant": "#cfc4c5",
+                    "outline": "#7e7576",
+                    "surface-container-lowest": "#ffffff",
+                    "inverse-on-surface": "#f0f1f2",
+                    "on-tertiary-container": "#778781",
+                    "error-container": "#ffdad6",
+                    "on-background": "#191c1d",
+                    "on-secondary-container": "#5d6478",
+                    "tertiary-fixed-dim": "#bacac3",
+                    "background": "#f8f9fa",
+                    "tertiary": "#000000",
+                    "surface-container": "#edeeef",
+                    "on-tertiary": "#ffffff",
+                    "surface-bright": "#f8f9fa",
+                    "on-primary": "#ffffff",
+                    "on-primary-container": "#848484",
+                    "primary-container": "#1b1b1b",
+                    "on-tertiary-fixed": "#101e1a",
+                    "inverse-surface": "#2e3132",
+                    "surface-container-highest": "#e1e3e4",
+                    "on-primary-fixed-variant": "#474747",
+                    "on-surface": "#191c1d",
+                    "secondary-fixed-dim": "#bfc6dd",
+                    "inverse-primary": "#c6c6c6",
+                    "on-secondary-fixed-variant": "#3f4759",
+                    "surface-tint": "#5e5e5e",
+                    "secondary": "#575e72",
+                    "surface": "#f8f9fa",
+                    "tertiary-container": "#101e1a",
+                    "on-secondary-fixed": "#141b2c",
+                    "surface-container-high": "#e7e8e9",
+                    "on-tertiary-fixed-variant": "#3b4a44",
+                    "primary-fixed-dim": "#c6c6c6",
+                    "on-primary-fixed": "#1b1b1b",
+                    "on-error-container": "#93000a",
+                    "tertiary-fixed": "#d5e6df",
+                    "surface-variant": "#e1e3e4",
+                    "surface-dim": "#d9dadb",
+                    "surface-container-low": "#f3f4f5",
+                    "primary-fixed": "#e2e2e2",
+                    "secondary-container": "#dbe2fa",
+                    "on-error": "#ffffff",
+                    "secondary-fixed": "#dbe2fa",
+                    "on-secondary": "#ffffff",
+                    "primary": "#000000",
+                    "error": "#ba1a1a"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "margin": "24px",
+                    "gutter": "16px",
+                    "unit": "4px",
+                    "container-max": "1280px"
+            },
+            "fontFamily": {
+                    "code-md": ["Space Grotesk"],
+                    "body-md": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "headline-md": ["Space Grotesk"],
+                    "label-sm": ["Space Grotesk"],
+                    "headline-lg": ["Space Grotesk"]
+            },
+            "fontSize": {
+                    "code-md": ["14px", { "lineHeight": "1.5", "letterSpacing": "0.02em", "fontWeight": "500" }],
+                    "body-md": ["14px", { "lineHeight": "1.5", "fontWeight": "400" }],
+                    "body-lg": ["16px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                    "headline-md": ["24px", { "lineHeight": "1.2", "fontWeight": "600" }],
+                    "label-sm": ["12px", { "lineHeight": "1", "fontWeight": "700" }],
+                    "headline-lg": ["32px", { "lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700" }]
+            }
+          }
+        }
+      }
+    </script>
+<style>
+        /* Base Brutalist resets */
+        body { background-color: #f8f9fa; color: #191c1d; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="font-body-md text-body-md antialiased selection:bg-primary selection:text-on-primary">
+<!-- TopAppBar -->
+<nav class="fixed top-0 w-full z-50 border-b-2 border-zinc-900 dark:border-zinc-50 rounded-none bg-white dark:bg-zinc-950 flex justify-between items-center px-6 py-4">
+<div class="text-lg font-black tracking-widest text-zinc-900 dark:text-zinc-50 font-['Space_Grotesk'] uppercase">MEAL_PLANNER</div>
+<button aria-label="Settings" class="text-zinc-900 dark:text-zinc-50 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors opacity-80">
+<span class="material-symbols-outlined">settings</span>
+</button>
+</nav>
+<!-- Main Canvas -->
+<main class="pt-[80px] pb-[100px] px-gutter md:px-margin max-w-container-max mx-auto">
+<!-- Date Navigator Console -->
+<header class="mb-gutter flex flex-col gap-unit">
+<div class="flex justify-between items-center border-b-2 border-primary pb-unit">
+<button class="font-code-md text-code-md text-on-surface-variant hover:bg-surface-container px-2 py-1 transition-colors">&lt; Previous Day</button>
+<div class="font-code-md text-code-md text-primary font-bold tracking-widest bg-surface-container px-4 py-1 border border-primary">April 15, 2024</div>
+<button class="font-code-md text-code-md text-on-surface-variant hover:bg-surface-container px-2 py-1 transition-colors">Next Day &gt;</button>
+</div>
+<!-- Daily Target Box -->
+<div class="border-2 border-primary bg-surface-container-lowest p-margin flex flex-col md:flex-row md:items-end justify-between relative overflow-hidden mt-unit">
+<!-- Decorative terminal corner -->
+<div class="absolute top-0 right-0 w-4 h-4 border-b border-l border-primary"></div>
+<div class="flex flex-col gap-unit">
+<h1 class="font-headline-lg text-headline-lg text-primary tracking-tight">
+<span class="text-on-surface-variant opacity-50 mr-2">&gt;</span>[ DAILY TARGET: 1100 KCAL ]
+                    </h1>
+</div>
+<div class="mt-gutter md:mt-0 font-code-md text-code-md bg-surface-container px-3 py-2 border border-primary flex items-center gap-2">
+<span class="text-on-surface-variant">TOTAL MACROS:</span>
+<span class="font-bold text-primary">95g P | 30g C | 40g F</span>
+</div>
+</div>
+</header>
+<!-- Meals Grid (Bento Layout) -->
+<section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter">
+<!-- Meal 1: Completed -->
+<article class="border border-primary bg-surface-container-lowest flex flex-col hover:bg-surface-container-low transition-colors group">
+<div class="p-gutter border-b border-primary flex justify-between items-start bg-surface">
+<div class="font-code-md text-code-md text-on-surface-variant">08:00 AM</div>
+<div class="font-label-sm text-label-sm text-primary uppercase border border-primary bg-tertiary-fixed px-2 py-1 tracking-widest">Completed</div>
+</div>
+<div class="p-gutter flex-grow flex flex-col gap-gutter">
+<div>
+<h2 class="font-headline-md text-headline-md text-primary group-hover:underline decoration-2 underline-offset-4">Breakfast</h2>
+<div class="font-code-md text-code-md text-on-surface-variant mt-1">350 kcal | 30g P | 10g C | 15g F</div>
+</div>
+<div class="mt-auto pt-gutter border-t border-outline-variant border-dashed">
+<a class="inline-flex items-center gap-2 font-code-md text-code-md text-primary font-bold hover:bg-inverse-surface hover:text-inverse-on-surface px-2 py-1 transition-colors -ml-2" href="#">
+                            [ 🍱 RECIPE ] <span class="text-on-surface-variant font-normal hover:text-inverse-on-surface">Protein Oats</span>
+</a>
+</div>
+</div>
+</article>
+<!-- Meal 2: Active (Highlighted) -->
+<article class="border-2 border-primary bg-secondary-container flex flex-col relative shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] lg:col-span-2 xl:col-span-1 transform -translate-y-1 transition-transform">
+<div class="absolute -top-3 -left-1 bg-primary text-on-primary px-3 py-1 font-label-sm text-label-sm uppercase tracking-widest border border-primary z-10 flex items-center gap-1">
+<div class="w-2 h-2 rounded-full bg-secondary-fixed animate-pulse"></div> Active Meal
+                </div>
+<div class="p-gutter border-b border-primary flex justify-between items-start pt-6 bg-surface-container-lowest">
+<div class="font-code-md text-code-md text-primary font-bold">12:30 PM</div>
+<div class="font-label-sm text-label-sm text-primary uppercase border border-primary bg-surface-container px-2 py-1 tracking-widest">Pending</div>
+</div>
+<div class="p-gutter flex-grow flex flex-col gap-gutter">
+<div>
+<h2 class="font-headline-md text-headline-md text-primary">Lunch</h2>
+<div class="font-code-md text-code-md text-on-surface-variant bg-surface-container-lowest border border-outline-variant inline-block px-2 py-1 mt-2">
+                            450 kcal | 40g P | 15g C | 15g F
+                        </div>
+</div>
+<div class="mt-auto pt-gutter border-t border-primary">
+<a class="inline-flex items-center gap-2 font-code-md text-code-md text-primary font-bold hover:bg-primary hover:text-on-primary px-2 py-1 transition-colors -ml-2" href="#">
+                            [ 🍱 RECIPE ] <span class="text-on-surface-variant font-normal hover:text-on-primary">Grilled Chicken Salad</span>
+</a>
+</div>
+</div>
+</article>
+<!-- Meal 3: Upcoming -->
+<article class="border border-primary bg-surface-container-lowest flex flex-col opacity-80 hover:opacity-100 transition-opacity">
+<div class="p-gutter border-b border-outline-variant flex justify-between items-start bg-surface">
+<div class="font-code-md text-code-md text-outline">18:00 PM</div>
+<div class="font-label-sm text-label-sm text-outline uppercase border border-outline-variant bg-surface-container-low px-2 py-1 tracking-widest">Upcoming</div>
+</div>
+<div class="p-gutter flex-grow flex flex-col gap-gutter">
+<div>
+<h2 class="font-headline-md text-headline-md text-primary">Dinner</h2>
+<div class="font-code-md text-code-md text-outline mt-1">300 kcal | 25g P | 5g C | 10g F</div>
+</div>
+<div class="mt-auto pt-gutter border-t border-outline-variant border-dashed">
+<a class="inline-flex items-center gap-2 font-code-md text-code-md text-outline hover:text-primary px-2 py-1 transition-colors -ml-2" href="#">
+                            [ 🍱 RECIPE ] <span class="font-normal">Baked Salmon</span>
+</a>
+</div>
+</div>
+</article>
+</section>
+<!-- Action Area -->
+<div class="mt-margin flex justify-center border-t border-primary pt-margin">
+<button class="border-2 border-primary bg-primary text-on-primary font-code-md text-code-md px-8 py-3 hover:bg-inverse-surface transition-colors uppercase tracking-widest flex items-center gap-2 group">
+<span class="material-symbols-outlined text-sm group-hover:-rotate-180 transition-transform duration-500">sync</span>
+                [ SWAP ACTIVE MEAL ]
+            </button>
+</div>
+</main>
+<!-- BottomNavBar (Mobile) -->
+<nav class="fixed bottom-0 left-0 w-full h-16 flex justify-around items-stretch overflow-hidden md:hidden z-50 border-t-2 border-zinc-900 dark:border-zinc-50 rounded-none bg-white dark:bg-zinc-950">
+<!-- Active Tab: SCHEDULE -->
+<button aria-current="page" class="flex flex-col items-center justify-center bg-cyan-100 dark:bg-cyan-900/30 text-zinc-900 dark:text-zinc-50 h-full w-full border-x border-zinc-900 dark:border-zinc-50 scale-95 transition-transform">
+<span class="material-symbols-outlined font-variation-settings: 'FILL' 1;">calendar_today</span>
+<span class="font-['Space_Grotesk'] text-[10px] font-bold uppercase mt-1">SCHEDULE</span>
+</button>
+<!-- Inactive Tab: STATS -->
+<button class="flex flex-col items-center justify-center text-zinc-500 dark:text-zinc-400 h-full w-full border-x border-transparent hover:bg-zinc-50 dark:hover:bg-zinc-900 transition-colors">
+<span class="material-symbols-outlined">monitoring</span>
+<span class="font-['Space_Grotesk'] text-[10px] font-bold uppercase mt-1">STATS</span>
+</button>
+<!-- Inactive Tab: CONFIG -->
+<button class="flex flex-col items-center justify-center text-zinc-500 dark:text-zinc-400 h-full w-full border-x border-transparent hover:bg-zinc-50 dark:hover:bg-zinc-900 transition-colors">
+<span class="material-symbols-outlined">terminal</span>
+<span class="font-['Space_Grotesk'] text-[10px] font-bold uppercase mt-1">CONFIG</span>
+</button>
+</nav>
+</body></html>

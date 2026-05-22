@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Progress Manifest - Meal Planner</title>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@400;500;600;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-surface-variant": "#4c4546",
+                        "outline-variant": "#cfc4c5",
+                        "outline": "#7e7576",
+                        "surface-container-lowest": "#ffffff",
+                        "inverse-on-surface": "#f0f1f2",
+                        "on-tertiary-container": "#778781",
+                        "error-container": "#ffdad6",
+                        "on-background": "#191c1d",
+                        "on-secondary-container": "#5d6478",
+                        "tertiary-fixed-dim": "#bacac3",
+                        "background": "#f8f9fa",
+                        "tertiary": "#000000",
+                        "surface-container": "#edeeef",
+                        "on-tertiary": "#ffffff",
+                        "surface-bright": "#f8f9fa",
+                        "on-primary": "#ffffff",
+                        "on-primary-container": "#848484",
+                        "primary-container": "#1b1b1b",
+                        "on-tertiary-fixed": "#101e1a",
+                        "inverse-surface": "#2e3132",
+                        "surface-container-highest": "#e1e3e4",
+                        "on-primary-fixed-variant": "#474747",
+                        "on-surface": "#191c1d",
+                        "secondary-fixed-dim": "#bfc6dd",
+                        "inverse-primary": "#c6c6c6",
+                        "on-secondary-fixed-variant": "#3f4759",
+                        "surface-tint": "#5e5e5e",
+                        "secondary": "#575e72",
+                        "surface": "#f8f9fa",
+                        "tertiary-container": "#101e1a",
+                        "on-secondary-fixed": "#141b2c",
+                        "surface-container-high": "#e7e8e9",
+                        "on-tertiary-fixed-variant": "#3b4a44",
+                        "primary-fixed-dim": "#c6c6c6",
+                        "on-primary-fixed": "#1b1b1b",
+                        "on-error-container": "#93000a",
+                        "tertiary-fixed": "#d5e6df",
+                        "surface-variant": "#e1e3e4",
+                        "surface-dim": "#d9dadb",
+                        "surface-container-low": "#f3f4f5",
+                        "primary-fixed": "#e2e2e2",
+                        "secondary-container": "#dbe2fa",
+                        "on-error": "#ffffff",
+                        "secondary-fixed": "#dbe2fa",
+                        "on-secondary": "#ffffff",
+                        "primary": "#000000",
+                        "error": "#ba1a1a"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "margin": "24px",
+                        "gutter": "16px",
+                        "unit": "4px",
+                        "container-max": "1280px"
+                    },
+                    "fontFamily": {
+                        "code-md": ["Space Grotesk"],
+                        "body-md": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "headline-md": ["Space Grotesk"],
+                        "label-sm": ["Space Grotesk"],
+                        "headline-lg": ["Space Grotesk"]
+                    },
+                    "fontSize": {
+                        "code-md": ["14px", { "lineHeight": "1.5", "letterSpacing": "0.02em", "fontWeight": "500" }],
+                        "body-md": ["14px", { "lineHeight": "1.5", "fontWeight": "400" }],
+                        "body-lg": ["16px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "headline-md": ["24px", { "lineHeight": "1.2", "fontWeight": "600" }],
+                        "label-sm": ["12px", { "lineHeight": "1", "fontWeight": "700" }],
+                        "headline-lg": ["32px", { "lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style type="text/tailwindcss">
+        @layer utilities {
+            .brutal-border {
+                @apply border-2 border-primary;
+            }
+            .brutal-border-1 {
+                @apply border border-primary;
+            }
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface font-body-md min-h-screen flex flex-col selection:bg-tertiary-fixed selection:text-primary">
+<!-- TopAppBar -->
+<header class="bg-white dark:bg-zinc-950 flex justify-between items-center w-full px-6 py-4 sticky top-0 z-50 brutal-border border-t-0 border-x-0 border-b-2 rounded-none">
+<div class="text-lg font-black tracking-widest text-zinc-900 dark:text-zinc-50 font-['Space_Grotesk'] uppercase tracking-tighter">
+            MEAL_PLANNER
+        </div>
+<!-- Desktop Nav Cluster -->
+<div class="hidden md:flex items-center gap-6 border-l-2 border-zinc-900 pl-6 h-8">
+<a class="text-zinc-500 dark:text-zinc-400 font-['Space_Grotesk'] text-[10px] font-bold uppercase hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors flex items-center gap-2 px-3 py-2" href="#">
+<span class="material-symbols-outlined text-[16px]">calendar_today</span> SCHEDULE
+            </a>
+<!-- Active Tab -->
+<a class="text-zinc-900 dark:text-zinc-50 font-['Space_Grotesk'] text-[10px] font-bold uppercase bg-cyan-100 dark:bg-cyan-900/30 flex items-center gap-2 px-3 py-2 border-x border-zinc-900 active:scale-95 transition-transform hover:bg-zinc-50 dark:hover:bg-zinc-900" href="#">
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">monitoring</span> STATS
+            </a>
+<a class="text-zinc-500 dark:text-zinc-400 font-['Space_Grotesk'] text-[10px] font-bold uppercase hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors flex items-center gap-2 px-3 py-2" href="#">
+<span class="material-symbols-outlined text-[16px]">terminal</span> CONFIG
+            </a>
+<button class="text-zinc-900 dark:text-zinc-50 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors ml-2 flex items-center justify-center">
+<span class="material-symbols-outlined">settings</span>
+</button>
+</div>
+<!-- Mobile Trailing Action -->
+<button class="md:hidden text-zinc-900 dark:text-zinc-50 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors flex items-center justify-center">
+<span class="material-symbols-outlined">settings</span>
+</button>
+</header>
+<!-- Main Canvas -->
+<main class="flex-grow w-full max-w-container-max mx-auto px-4 md:px-margin pt-8 pb-24 md:pb-12">
+<header class="mb-gutter border-b-2 border-primary pb-unit">
+<h1 class="font-headline-lg text-headline-lg uppercase">[ PROGRESS MANIFEST ]</h1>
+</header>
+<div class="grid grid-cols-1 xl:grid-cols-2 gap-margin">
+<!-- Component 1: Consistency Tracker -->
+<section class="brutal-border bg-surface-container-lowest p-gutter flex flex-col gap-gutter">
+<div class="flex justify-between items-end border-b border-outline pb-2">
+<h2 class="font-headline-md text-headline-md uppercase">CONSISTENCY TRACKER (PAST 60 DAYS)</h2>
+<span class="font-code-md text-code-md text-on-surface-variant px-2 py-1 bg-surface-container brutal-border-1">84% HIT RATE</span>
+</div>
+<div class="w-full overflow-x-auto pb-2">
+<!-- Heatmap Grid -->
+<div class="inline-grid grid-rows-7 grid-flow-col gap-[2px] p-unit border border-primary bg-surface-container-low w-max">
+<!-- Column 1 -->
+<div class="w-4 h-4 brutal-border-1 bg-surface-container-lowest"></div>
+<div class="w-4 h-4 brutal-border-1 bg-tertiary-fixed-dim"></div>
+<div class="w-4 h-4 brutal-border-1 bg-tertiary-fixed"></div>
+<div class="w-4 h-4 brutal-border-1 bg-primary text-on-primary flex items-center justify-center"><span class="block w-1 h-1 bg-on-primary"></span></div>
+<div class="w-4 h-4 brutal-border-1 bg-tertiary-fixed"></div>
+<div class="w-4 h-4 brutal-border-1 bg-surface-container-lowest"></div>
+<div class="w-4 h-4 brutal-border-1 bg-tertiary-fixed-dim"></div>
+<!-- Column 2 -->
+<div class="w-4 h-4 brutal-border-1 bg-tertiary-fixed"></div>
+<div class="w-4 h-4 brutal-border-1 bg-tertiary-fixed-dim"></div>
+<div class="w-4 h-4 brutal-border-1 bg-primary text-on-primary flex items-center justify-center"><span class="block w-1 h-1 bg-on-primary"></span></div>
+<div class="w-4 h-4 brutal-border-1 bg-surface-container-lowest"></div>
+<div class="w-4 h-4 brutal-border-1 bg-tertiary-fixed-dim"></div>
+<div class="w-4 h-4 brutal-border-1 bg-tertiary-fixed"></div>
+<div class="w-4 h-4 brutal-border-1 bg-surface-container-lowest"></div>
+<!-- Column 3 -->
+<div class="w-4 h-4 brutal-border-1 bg-primary text-on-primary flex items-center justify-center"><span class="block w-1 h-1 bg-on-primary"></span></div>
+<div class="w-4 h-4 brutal-border-1 bg-tertiary-fixed"></div>
+<div class="w-4 h-4 brutal-border-1 bg-surface-container-lowest"></div>
+<div class="w-4 h-4 brutal-border-1 bg-tertiary-fixed"></div>
+<div class="w-4 h-4 brutal-border-1 bg-tertiary-fixed-dim"></div>
+<div class="w-4 h-4 brutal-border-1 bg-tertiary-fixed"></div>
+<div class="w-4 h-4 brutal-border-1 bg-primary text-on-primary flex items-center justify-center"><span class="block w-1 h-1 bg-on-primary"></span></div>
+<!-- Column 4 -->
+<div class="w-4 h-4 brutal-border-1 bg-surface-container-lowest"></div>
+<div class="w-4 h-4 brutal-border-1 bg-tertiary-fixed-dim"></div>
+<div class="w-4 h-4 brutal-border-1 bg-primary text-on-primary flex items-center justify-center"><span class="block w-1 h-1 bg-on-primary"></span></div>
+<div class="w-4 h-4 brutal-border-1 bg-tertiary-fixed"></div>
+<div class="w-4 h-4 brutal-border-1 bg-surface-container-lowest"></div>
+<div class="w-4 h-4 brutal-border-1 bg-tertiary-fixed-dim"></div>
+<div class="w-4 h-4 brutal-border-1 bg-tertiary-fixed"></div>
+<!-- Column 5 -->
+<div class="w-4 h-4 brutal-border-1 bg-tertiary-fixed"></div>
+<div class="w-4 h-4 brutal-border-1 bg-primary text-on-primary flex items-center justify-center"><span class="block w-1 h-1 bg-on-primary"></span></div>
+<div class="w-4 h-4 brutal-border-1 bg-tertiary-fixed-dim"></div>
+<div class="w-4 h-4 brutal-border-1 bg-tertiary-fixed"></div>
+<div class="w-4 h-4 brutal-border-1 bg-surface-container-lowest"></div>
+<div class="w-4 h-4 brutal-border-1 bg-primary text-on-primary flex items-center justify-center"><span class="block w-1 h-1 bg-on-primary"></span></div>
+<div class="w-4 h-4 brutal-border-1 bg-tertiary-fixed-dim"></div>
+<!-- Column 6 -->
+<div class="w-4 h-4 brutal-border-1 bg-surface-container-lowest"></div>
+<div class="w-4 h-4 brutal-border-1 bg-tertiary-fixed"></div>
+<div class="w-4 h-4 brutal-border-1 bg-surface-container-lowest"></div>
+<div class="w-4 h-4 brutal-border-1 bg-tertiary-fixed-dim"></div>
+<div class="w-4 h-4 brutal-border-1 bg-primary text-on-primary flex items-center justify-center"><span class="block w-1 h-1 bg-on-primary"></span></div>
+<div class="w-4 h-4 brutal-border-1 bg-tertiary-fixed"></div>
+<div class="w-4 h-4 brutal-border-1 bg-tertiary-fixed"></div>
+<!-- Column 7 -->
+<div class="w-4 h-4 brutal-border-1 bg-primary text-on-primary flex items-center justify-center"><span class="block w-1 h-1 bg-on-primary"></span></div>
+<div class="w-4 h-4 brutal-border-1 bg-surface-container-lowest"></div>
+<div class="w-4 h-4 brutal-border-1 bg-tertiary-fixed-dim"></div>
+<div class="w-4 h-4 brutal-border-1 bg-tertiary-fixed"></div>
+<div class="w-4 h-4 brutal-border-1 bg-primary text-on-primary flex items-center justify-center"><span class="block w-1 h-1 bg-on-primary"></span></div>
+<div class="w-4 h-4 brutal-border-1 bg-surface-container-lowest"></div>
+<div class="w-4 h-4 brutal-border-1 bg-tertiary-fixed-dim"></div>
+<!-- Column 8 -->
+<div class="w-4 h-4 brutal-border-1 bg-tertiary-fixed"></div>
+<div class="w-4 h-4 brutal-border-1 bg-tertiary-fixed-dim"></div>
+<div class="w-4 h-4 brutal-border-1 bg-primary text-on-primary flex items-center justify-center"><span class="block w-1 h-1 bg-on-primary"></span></div>
+<div class="w-4 h-4 brutal-border-1 bg-surface-container-lowest"></div>
+<div class="w-4 h-4 brutal-border-1 bg-tertiary-fixed"></div>
+<div class="w-4 h-4 brutal-border-1 bg-primary text-on-primary flex items-center justify-center"><span class="block w-1 h-1 bg-on-primary"></span></div>
+<div class="w-4 h-4 brutal-border-1 bg-tertiary-fixed-dim"></div>
+<!-- Column 9 -->
+<div class="w-4 h-4 brutal-border-1 bg-surface-container-lowest"></div>
+<div class="w-4 h-4 brutal-border-1 bg-tertiary-fixed"></div>
+<div class="w-4 h-4 brutal-border-1 bg-surface-container-lowest"></div>
+<div class="w-4 h-4 brutal-border-1 bg-primary text-on-primary flex items-center justify-center"><span class="block w-1 h-1 bg-on-primary"></span></div>
+<div class="w-4 h-4 brutal-border-1 bg-tertiary-fixed"></div>
+<div class="w-4 h-4 brutal-border-1 bg-tertiary-fixed-dim"></div>
+<div class="w-4 h-4 brutal-border-1 bg-surface-container-lowest"></div>
+</div>
+</div>
+<!-- Legend -->
+<div class="flex items-center gap-4 mt-auto border-t border-outline pt-gutter">
+<span class="font-label-sm text-label-sm uppercase">LEGEND:</span>
+<div class="flex items-center gap-1"><div class="w-3 h-3 brutal-border-1 bg-surface-container-lowest"></div><span class="font-body-md text-[10px] uppercase">Skip</span></div>
+<div class="flex items-center gap-1"><div class="w-3 h-3 brutal-border-1 bg-tertiary-fixed-dim"></div><span class="font-body-md text-[10px] uppercase">Light</span></div>
+<div class="flex items-center gap-1"><div class="w-3 h-3 brutal-border-1 bg-tertiary-fixed"></div><span class="font-body-md text-[10px] uppercase">Target</span></div>
+<div class="flex items-center gap-1"><div class="w-3 h-3 brutal-border-1 bg-primary"></div><span class="font-body-md text-[10px] uppercase">Surpass</span></div>
+</div>
+</section>
+<!-- Component 2: Line Chart -->
+<section class="brutal-border bg-surface-container-lowest p-gutter flex flex-col gap-gutter">
+<div class="flex justify-between items-end border-b border-outline pb-2">
+<h2 class="font-headline-md text-headline-md uppercase">WEIGHT TREND (KG)</h2>
+<span class="font-code-md text-code-md text-on-surface-variant px-2 py-1 bg-tertiary-fixed brutal-border-1">-2.4 KG NET</span>
+</div>
+<div class="relative w-full aspect-[2/1] brutal-border-1 bg-surface-container-low mt-2">
+<!-- Y Axis Labels (Absolute positioning for brutalist overlay) -->
+<div class="absolute left-0 top-0 h-full flex flex-col justify-between p-2 font-code-md text-[10px] text-outline z-10">
+<span>80</span>
+<span>78</span>
+<span>76</span>
+<span>74</span>
+</div>
+<!-- SVG Chart -->
+<svg class="w-full h-full overflow-visible" preserveaspectratio="none" viewbox="0 0 400 200">
+<!-- Grid Lines -->
+<line class="stroke-outline-variant stroke-[1px] stroke-dasharray-[4,4]" x1="0" x2="400" y1="20" y2="20"></line>
+<line class="stroke-outline-variant stroke-[1px] stroke-dasharray-[4,4]" x1="0" x2="400" y1="73" y2="73"></line>
+<line class="stroke-outline-variant stroke-[1px] stroke-dasharray-[4,4]" x1="0" x2="400" y1="126" y2="126"></line>
+<line class="stroke-outline-variant stroke-[1px] stroke-dasharray-[4,4]" x1="0" x2="400" y1="180" y2="180"></line>
+<!-- Soft Pastel Line Chart -->
+<path class="text-tertiary-fixed-dim stroke-[6px]" d="M 0,40 L 50,60 L 100,55 L 150,90 L 200,85 L 250,130 L 300,120 L 350,160 L 400,150" fill="none" stroke="currentColor" stroke-linejoin="bevel"></path>
+<!-- Brutalist Overlay Line (Black inside the pastel) to keep the theme grounded -->
+<path class="stroke-[2px]" d="M 0,40 L 50,60 L 100,55 L 150,90 L 200,85 L 250,130 L 300,120 L 350,160 L 400,150" fill="none" stroke="black" stroke-linejoin="bevel"></path>
+<!-- Data Points -->
+<rect class="fill-surface-container-lowest stroke-primary stroke-2" height="8" width="8" x="-4" y="36"></rect>
+<rect class="fill-surface-container-lowest stroke-primary stroke-2" height="8" width="8" x="46" y="56"></rect>
+<rect class="fill-surface-container-lowest stroke-primary stroke-2" height="8" width="8" x="96" y="51"></rect>
+<rect class="fill-surface-container-lowest stroke-primary stroke-2" height="8" width="8" x="146" y="86"></rect>
+<rect class="fill-surface-container-lowest stroke-primary stroke-2" height="8" width="8" x="196" y="81"></rect>
+<rect class="fill-surface-container-lowest stroke-primary stroke-2" height="8" width="8" x="246" y="126"></rect>
+<rect class="fill-surface-container-lowest stroke-primary stroke-2" height="8" width="8" x="296" y="116"></rect>
+<rect class="fill-surface-container-lowest stroke-primary stroke-2" height="8" width="8" x="346" y="156"></rect>
+<rect class="fill-primary stroke-primary stroke-2" height="8" width="8" x="396" y="146"></rect>
+</svg>
+<!-- X Axis Labels -->
+<div class="absolute bottom-0 left-0 w-full flex justify-between px-2 pb-1 font-code-md text-[10px] text-outline z-10 translate-y-full pt-1">
+<span>W1</span>
+<span>W2</span>
+<span>W3</span>
+<span>W4</span>
+<span>W5</span>
+<span>W6</span>
+<span>W7</span>
+<span>W8</span>
+</div>
+</div>
+</section>
+</div>
+</main>
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="bg-white dark:bg-zinc-950 fixed bottom-0 left-0 w-full h-16 flex justify-around items-stretch overflow-hidden z-50 border-t-2 border-zinc-900 dark:border-zinc-50 rounded-none md:hidden">
+<!-- SCHEDULE -->
+<a class="flex flex-col items-center justify-center text-zinc-500 dark:text-zinc-400 h-full w-full border-x border-transparent hover:bg-zinc-50 dark:hover:bg-zinc-900" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">calendar_today</span>
+<span class="font-['Space_Grotesk'] text-[10px] font-bold uppercase mt-1">SCHEDULE</span>
+</a>
+<!-- STATS (Active) -->
+<a class="flex flex-col items-center justify-center bg-cyan-100 dark:bg-cyan-900/30 text-zinc-900 dark:text-zinc-50 h-full w-full border-x border-zinc-900 dark:border-zinc-50 active:scale-95 transition-transform hover:bg-zinc-50 dark:hover:bg-zinc-900" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">monitoring</span>
+<span class="font-['Space_Grotesk'] text-[10px] font-bold uppercase mt-1">STATS</span>
+</a>
+<!-- CONFIG -->
+<a class="flex flex-col items-center justify-center text-zinc-500 dark:text-zinc-400 h-full w-full border-x border-transparent hover:bg-zinc-50 dark:hover:bg-zinc-900" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">terminal</span>
+<span class="font-['Space_Grotesk'] text-[10px] font-bold uppercase mt-1">CONFIG</span>
+</a>
+</nav>
+</body></html>

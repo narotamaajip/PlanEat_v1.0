@@ -1,0 +1,35 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer utilities {
+  .animate-glow-green {
+    animation: glow-green 2s infinite;
+  }
+}
+
+@keyframes glow-green {
+  0% {
+    box-shadow: 0 0 0 0 rgba(76, 175, 80, 0.7);
+    background-color: #4CAF50;
+  }
+  70% {
+    box-shadow: 0 0 0 10px rgba(76, 175, 80, 0);
+    background-color: #81C784;
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(76, 175, 80, 0);
+    background-color: #4CAF50;
+  }
+}
+
+@layer base {
+  body {
+    @apply bg-background text-on-background min-h-screen;
+    min-height: max(884px, 100dvh);
+  }
+  
+  .material-symbols-outlined { 
+    font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; 
+  }
+}
