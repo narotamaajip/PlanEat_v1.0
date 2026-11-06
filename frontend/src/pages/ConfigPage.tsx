@@ -1,7 +1,12 @@
 import { useState, useEffect } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { api, User, WeightLog } from '../api/client';
+import { auth } from '../firebase';
+import { onAuthStateChanged } from 'firebase/auth';
+import { getLocalDateStr } from '../utils/dateUtils';
 
 export default function ConfigPage() {
+  const navigate = useNavigate();
   const [user, setUser] = useState<User | null>(null);
   const [weightLogs, setWeightLogs] = useState<WeightLog[]>([]);
   const [loading, setLoading] = useState(true);
@@ -10,10 +15,17 @@ export default function ConfigPage() {
   
   const [isEditing, setIsEditing] = useState(false);
   const [newWeight, setNewWeight] = useState('');
-  const [newDate, setNewDate] = useState(new Date().toISOString().split('T')[0]);
+  const [newDate, setNewDate] = useState(() => getLocalDateStr());
 
   useEffect(() => {
-    loadData();
+    const unsubscribe = onAuthStateChanged(auth, (currentUser) => {
+      if (!currentUser) {
+        navigate('/onboarding');
+      } else {
+        loadData();
+      }
+    });
+    return () => unsubscribe();
   }, []);
 
   const loadData = async () => {

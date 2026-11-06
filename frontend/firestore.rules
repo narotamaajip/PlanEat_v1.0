@@ -1,0 +1,196 @@
+rules_version = '2';
+
+// ===============================================================
+// Assumed Data Model
+// ===============================================================
+//
+// Collection: users
+// Document ID: {userId} (matches request.auth.uid)
+// Fields:
+//   - id: string (optional, <= 128 chars, must match userId)
+//   - age: number (optional, 0 to 150)
+//   - height_cm: number (optional, 30 to 300)
+//   - weight_kg: number (optional, 10 to 500)
+//   - daily_goal_kcal: number (optional, 500 to 15000)
+//   - gender: string (optional, <= 50 chars)
+//   - goal: string (optional, <= 50 chars)
+//   - exercise_habit: string (optional, <= 50 chars)
+//   - macro_protein_pct: number (optional, 0 to 100)
+//   - macro_carbs_pct: number (optional, 0 to 100)
+//   - macro_fats_pct: number (optional, 0 to 100)
+//   - onboarded_at: string (optional, <= 50 chars)
+//   - created_at: string or timestamp (optional)
+//   - updated_at: string or timestamp (optional)
+//
+// Subcollection: users/{userId}/manifests
+// Document ID: {manifestId}
+// Fields:
+//   - id: string (optional, <= 128 chars)
+//   - date_for: string (required, 1 to 20 chars, immutable on update)
+//   - total_calories_consumed: number (required, 0 to 50000)
+//   - scheduled_meals: list (required, <= 20 items)
+//   - daily_shopping_list: string (optional, <= 5000 chars)
+//
+// Subcollection: users/{userId}/weight_logs
+// Document ID: {logId}
+// Fields:
+//   - id: string (optional, <= 128 chars)
+//   - weight_kg: number (required, > 0 and <= 500)
+//   - date_recorded: string (required, 1 to 30 chars)
+//
+// ===============================================================
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ===============================================================
+    // Helper Functions
+    // ===============================================================
+
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+
+    function hasRequiredFields(fields) {
+      return request.resource.data.keys().hasAll(fields);
+    }
+
+    function hasOnlyAllowedFields(fields) {
+      return request.resource.data.keys().hasOnly(fields);
+    }
+
+    function isValidOptionalString(field, maxLen) {
+      return !(field in request.resource.data) ||
+             (request.resource.data[field] is string &&
+              request.resource.data[field].size() <= maxLen);
+    }
+
+    function isValidOptionalNumber(field, minVal, maxVal) {
+      return !(field in request.resource.data) ||
+             (request.resource.data[field] is number &&
+              request.resource.data[field] >= minVal &&
+              request.resource.data[field] <= maxVal);
+    }
+
+    function isValidOptionalTimestampOrDateString(field) {
+      return !(field in request.resource.data) ||
+             request.resource.data[field] is timestamp ||
+             (request.resource.data[field] is string &&
+              request.resource.data[field].size() <= 50);
+    }
+
+    // ===============================================================
+    // Domain Validators
+    // ===============================================================
+
+    function isValidUser(data, userId) {
+      let allowedFields = [
+        'id',
+        'age',
+        'height_cm',
+        'weight_kg',
+        'daily_goal_kcal',
+        'gender',
+        'goal',
+        'exercise_habit',
+        'macro_protein_pct',
+        'macro_carbs_pct',
+        'macro_fats_pct',
+        'onboarded_at',
+        'created_at',
+        'updated_at'
+      ];
+      return data.keys().size() <= 20 &&
+             hasOnlyAllowedFields(allowedFields) &&
+             (!('id' in data) || (data.id is string && data.id.size() <= 128 && data.id == userId)) &&
+             isValidOptionalNumber('age', 0, 150) &&
+             isValidOptionalNumber('height_cm', 30, 300) &&
+             isValidOptionalNumber('weight_kg', 10, 500) &&
+             isValidOptionalNumber('daily_goal_kcal', 500, 15000) &&
+             isValidOptionalString('gender', 50) &&
+             isValidOptionalString('goal', 50) &&
+             isValidOptionalString('exercise_habit', 50) &&
+             isValidOptionalNumber('macro_protein_pct', 0, 100) &&
+             isValidOptionalNumber('macro_carbs_pct', 0, 100) &&
+             isValidOptionalNumber('macro_fats_pct', 0, 100) &&
+             isValidOptionalString('onboarded_at', 50) &&
+             isValidOptionalTimestampOrDateString('created_at') &&
+             isValidOptionalTimestampOrDateString('updated_at');
+    }
+
+    function isValidManifest(data) {
+      let allowedFields = [
+        'id',
+        'date_for',
+        'total_calories_consumed',
+        'scheduled_meals',
+        'daily_shopping_list'
+      ];
+      return data.keys().size() <= 10 &&
+             hasOnlyAllowedFields(allowedFields) &&
+             hasRequiredFields(['date_for', 'total_calories_consumed', 'scheduled_meals']) &&
+             isValidOptionalString('id', 128) &&
+             data.date_for is string &&
+             data.date_for.size() > 0 &&
+             data.date_for.size() <= 20 &&
+             data.total_calories_consumed is number &&
+             data.total_calories_consumed >= 0 &&
+             data.total_calories_consumed <= 50000 &&
+             data.scheduled_meals is list &&
+             data.scheduled_meals.size() <= 20 &&
+             isValidOptionalString('daily_shopping_list', 5000);
+    }
+
+    function isValidWeightLog(data) {
+      let allowedFields = [
+        'id',
+        'weight_kg',
+        'date_recorded'
+      ];
+      return data.keys().size() <= 5 &&
+             hasOnlyAllowedFields(allowedFields) &&
+             hasRequiredFields(['weight_kg', 'date_recorded']) &&
+             isValidOptionalString('id', 128) &&
+             data.weight_kg is number &&
+             data.weight_kg > 0 &&
+             data.weight_kg <= 500 &&
+             data.date_recorded is string &&
+             data.date_recorded.size() > 0 &&
+             data.date_recorded.size() <= 30;
+    }
+
+    // ===============================================================
+    // Collection Security Rules
+    // ===============================================================
+
+    match /users/{userId} {
+      allow read, delete: if isOwner(userId);
+      allow create, update: if isOwner(userId) && isValidUser(request.resource.data, userId);
+
+      match /manifests/{manifestId} {
+        allow read, delete: if isOwner(userId);
+        allow create: if isOwner(userId) && isValidManifest(request.resource.data);
+        allow update: if isOwner(userId) &&
+                      isValidManifest(request.resource.data) &&
+                      request.resource.data.date_for == resource.data.date_for;
+      }
+
+      match /weight_logs/{logId} {
+        allow read, delete: if isOwner(userId);
+        allow create: if isOwner(userId) && isValidWeightLog(request.resource.data);
+        allow update: if isOwner(userId) &&
+                      isValidWeightLog(request.resource.data) &&
+                      request.resource.data.date_recorded == resource.data.date_recorded;
+      }
+    }
+
+    // Default deny all other paths
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

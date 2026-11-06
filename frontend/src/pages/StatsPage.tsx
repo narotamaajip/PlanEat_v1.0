@@ -1,25 +1,40 @@
 import { useEffect, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { api, WeightLog } from '../api/client';
+import { auth } from '../firebase';
+import { onAuthStateChanged } from 'firebase/auth';
 
 export default function StatsPage() {
+  const navigate = useNavigate();
   const [heatmapData, setHeatmapData] = useState<[string, boolean][]>([]);
   const [weightLogs, setWeightLogs] = useState<WeightLog[]>([]);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    Promise.all([
-      api.getHeatmap(),
-      api.getWeightLogs()
-    ]).then(([heat, weights]) => {
-      setHeatmapData(heat);
-      // Sort weights ascending by date for the chart
-      setWeightLogs([...weights].sort((a, b) => a.date_recorded.localeCompare(b.date_recorded)));
-    })
-    .catch(console.error)
-    .finally(() => setLoading(false));
+    const unsubscribe = onAuthStateChanged(auth, (currentUser) => {
+      if (!currentUser) {
+        navigate('/onboarding');
+      } else {
+        Promise.all([
+          api.getHeatmap(),
+          api.getWeightLogs()
+        ]).then(([heat, weights]) => {
+          setHeatmapData(heat);
+          // Sort weights ascending by date for the chart
+          setWeightLogs([...weights].sort((a, b) => a.date_recorded.localeCompare(b.date_recorded)));
+        })
+        .catch(console.error)
+        .finally(() => setLoading(false));
+      }
+    });
+    return () => unsubscribe();
   }, []);
 
   // Prepare exactly 60 days to match the design grid.
+  const trackedDaysCount = Math.min(60, Math.max(1, heatmapData.length));
+  const hitDaysCount = heatmapData.slice(-60).filter(d => d[1]).length;
+  const hitRatePct = heatmapData.length === 0 ? 0 : Math.round((hitDaysCount / trackedDaysCount) * 100);
+
   const displayData = [...heatmapData];
   while (displayData.length < 60) {
     displayData.unshift(['', false]);
@@ -67,7 +82,7 @@ export default function StatsPage() {
           <div className="flex justify-between items-end border-b border-outline pb-2">
             <h2 className="font-headline-md text-headline-md uppercase">CONSISTENCY (60D)</h2>
             <span className="font-code-md text-code-md text-on-surface-variant px-2 py-1 bg-surface-container border border-primary">
-              {Math.round((last60.filter(d => d[1]).length / 60) * 100)}% HIT RATE
+              {hitRatePct}% HIT RATE ({hitDaysCount}/{heatmapData.length || 0}D)
             </span>
           </div>
           <div className="w-full overflow-x-auto pb-2">
@@ -89,7 +104,7 @@ export default function StatsPage() {
             <h2 className="font-headline-md text-headline-md uppercase">WEIGHT TREND</h2>
             {hasWeightData && (
               <span className={`font-code-md text-code-md px-2 py-1 border border-primary ${parseFloat(netChange) <= 0 ? 'bg-tertiary-fixed text-primary' : 'bg-error-container text-error'}`}>
-                {netChange > 0 ? '+' : ''}{netChange} KG NET
+                {parseFloat(netChange) > 0 ? '+' : ''}{netChange} KG NET
               </span>
             )}
           </div>
